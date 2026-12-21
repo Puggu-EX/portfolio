@@ -1,5 +1,5 @@
-.idea
-/node_modules
-/.vscode
-/images
+.github/
+.idea/
+.vscode/
+node_modules/
 portfolio.code-workspace
