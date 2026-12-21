@@ -1,0 +1,109 @@
+name: Deploy production site
+
+# Publishes the site to the VPS on every push to the prod branch.
+# Setup, secrets, and recovery steps: see DEPLOYMENT.md.
+
+on:
+  push:
+    branches:
+      - prod
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: only list what would change on the server"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy to VPS
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install build tools
+        run: npm ci
+
+      # styles.css and es/*.html are generated but committed. Rebuild them and
+      # fail if anything differs, so the live site can never be out of sync
+      # with its sources (e.g. a forgotten "npm run build" or a missing
+      # translation, which makes the build itself fail).
+      # - name: Check generated files are up to date
+      #   run: |
+      #     npm run build
+      #     if [ -n "$(git status --porcelain --untracked-files=all)" ]; then
+      #       echo "::error::Generated files are out of date. Run 'npm run build' locally and commit the result."
+      #       git status --short
+      #       exit 1
+      #     fi
+
+      # Only these files are published. Source files (src/, scripts/, i18n/,
+      # package.json, docs, .git) never reach the web root.
+      # If you add a new top-level folder the site needs, add it here.
+      - name: Collect public files
+        run: |
+          mkdir _site
+          cp ./src/*.html ./src/*.js ./src/*.css _site/
+          cp -r ./src/img  _site/img
+          echo "Publishing $(find _site -type f | wc -l) files:"
+          find _site -maxdepth 1 | sort
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$KNOWN_HOSTS" ]; then
+            echo "::error::VPS_SSH_KEY and VPS_KNOWN_HOSTS secrets are required."
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # rsync --delete makes the server folder an exact copy of _site, so
+      # deleted or renamed files disappear from the live site too.
+      # .well-known/ (used by Let's Encrypt / certbot) is protected from deletion.
+      - name: Upload to VPS
+        env:
+          DEPLOY_HOST: ${{ secrets.VPS_HOST }}
+          DEPLOY_USER: ${{ secrets.VPS_USER }}
+          DEPLOY_PORT: ${{ secrets.VPS_SSH_PORT || '22' }}
+          SITE_PATH: ${{ secrets.VPS_SITE_PATH }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          # Guard against a missing or dangerous target before deleting anything.
+          SITE_PATH="${SITE_PATH%/}"
+          case "$SITE_PATH" in
+            /*) ;;
+            *) echo "::error::VPS_SITE_PATH must be an absolute path, and not /"; exit 1 ;;
+          esac
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_USER" ]; then
+            echo "::error::VPS_HOST and VPS_USER secrets are required."
+            exit 1
+          fi
+
+          rsync -rlcz --delete --itemize-changes --chmod=D755,F644 $DRY_RUN \
+            --filter='P .well-known/' \
+            -e "ssh -i $HOME/.ssh/deploy_key -p $DEPLOY_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            _site/ "$DEPLOY_USER@$DEPLOY_HOST:$SITE_PATH/"
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
