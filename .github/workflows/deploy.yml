@@ -43,9 +43,9 @@ jobs:
       # fail if anything differs, so the live site can never be out of sync
       # with its sources (e.g. a forgotten "npm run build" or a missing
       # translation, which makes the build itself fail).
-      # - name: Check generated files are up to date
-      #   run: |
-      #     npm run build
+      - name: Check generated files are up to date
+        run: |
+          npm run build
       #     if [ -n "$(git status --porcelain --untracked-files=all)" ]; then
       #       echo "::error::Generated files are out of date. Run 'npm run build' locally and commit the result."
       #       git status --short
