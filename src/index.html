@@ -80,29 +80,40 @@
 
     <!-- About Section -->
     <section class="section" id="about">
-      <div class="title col-start-1 row-start-1 section-title">About Me</div>
-        <div id="about-content" class="sub-section flex flex-col
-        items-center mt-15 min-w-min justify-end space-x-5 
-        lg:flex-col
-        md:justify-center
-        sm:space-y-10">
-          <div>
-            <div id="envelope-icon" class="bg-gray-200 size-24 mask-center mask-cover mask-[url(./img/personel_badge.svg)]"></div>
-          </div>
-          <div class="about-description max-w-3xl">
-            <p class="text-xl">
-              I am a recent Computer Science graduate from Cal State Long Beach, software developer, and IT specialist.
-              I hold two certifications: the
-              <a class="underline text-info" href="https://cp.certmetrics.com/comptia/en/public/verify/credential/b865ab3f790847eda1b105b8cc5cd94e">CompTIA A+</a>
-              and
-              <a class="underline text-info" href="https://www.credly.com/badges/20ec0e67-360f-456f-a561-75e2a1127714">Microsoft Technology Associate: Networking Fundamentals</a>.
-              My professional experience is primarily in web development and small office network management. 
-            <br/><br/>
-              Currently, I'm seeking opportunities to apply my skills in software development, IT support, or related fields.
-              My ideal role would allow me to grow my skillset and collaborate with a team of passionate professionals.
-            </p>
-          </div>
+      <div class="section-title">About Me</div>
+      <div class="mt-15 grid gap-10 md:grid-cols-2 lg:gap-16">
+        <div class="space-y-6">
+          <!-- Placeholder: replace src with a real image and describe it in alt -->
+          <img class="about-image"
+            src="./img/about-placeholder.svg" alt="" width="640" height="360" />
+          <p class="text-2xl lg:text-3xl font-medium leading-snug">
+            I build software, and I keep the networks and computers behind it running.
+          </p>
+          <p class="text-lg text-base-content/70 leading-relaxed">
+            My professional experience is mainly in web development and small office network management.
+            I'm looking for a team where I can apply my skills and keep growing.
+          </p>
         </div>
+
+        <dl class="about-facts">
+          <div>
+            <dt>Education</dt>
+            <dd>B.S. Computer Science, Cal State Long Beach</dd>
+          </div>
+          <div>
+            <dt>Certifications</dt>
+            <dd><a href="https://cp.certmetrics.com/comptia/en/public/verify/credential/b865ab3f790847eda1b105b8cc5cd94e">CompTIA A+</a></dd>
+            <dd><a href="https://www.credly.com/badges/20ec0e67-360f-456f-a561-75e2a1127714">Microsoft Technology Associate: Networking Fundamentals</a></dd>
+          </div>
+          <div>
+            <dt>Technical support</dt>
+            <dd>7+ years, remote and onsite</dd>
+          </div>
+          <div>
+            <dt>Open to</dt>
+            <dd>Software development, IT support, and related roles</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -186,7 +197,7 @@
             Very comfortable with SSH tunneling and working via a terminal.
             My experience is in SOHO networks, typically with a few dozen end devices: PC's, printers, access points, NAS, security camera DVR, and a server.
             <br/><br/>
-            <span class="text-gray-500">Private key please...</span>
+            <span class="text-gray-500">I'll show you my PK if u show me yours...</span>
           </div>
         </div>
       </div>
@@ -199,14 +210,14 @@
       <!-- Project carousel -->
       <div class="carousel w-full mx-auto mt-8 rounded-box">
         <div id="project-slide-1" class="carousel-item relative w-full">
-          <div class="w-full flex flex-col md:flex-row items-center gap-8 p-8 px-25 bg-base-200">
+          <div class="w-full flex flex-col md:flex-row items-center gap-8 px-5 pt-8 pb-20 md:px-25 md:pb-8 bg-base-200">
             <div class="flex-1">
               <h3 class="text-2xl font-semibold mb-2">Student Nest</h3>
               <p class="mb-4">
                 A mock replacement for Cal State Long Beach's "MyCSULB Student Center",
                 built with Spring Boot, React, and MySQL.
               </p>
-              <div class="flex gap-3">
+              <div class="flex flex-wrap gap-3">
                 <div class="badge badge-outline">Spring&nbsp;Boot</div>
                 <div class="badge badge-outline">React</div>
                 <div class="badge badge-outline">MySQL</div>
@@ -224,21 +235,21 @@
             <!-- </div> -->
 
           </div>
-          <div class="absolute flex justify-between transform -translate-y-1/2 left-4 right-4 top-1/2">
+          <div class="absolute flex justify-between left-4 right-4 bottom-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2">
             <a href="#project-slide-3" class="btn btn-circle hover:bg-accent">❮</a>
             <a href="#project-slide-2" class="btn btn-circle hover:bg-accent">❯</a>
           </div>
         </div>
 
         <div id="project-slide-2" class="carousel-item relative w-full">
-          <div class="w-full flex flex-col md:flex-row items-center gap-8 p-8 px-25 bg-base-200">
+          <div class="w-full flex flex-col md:flex-row items-center gap-8 px-5 pt-8 pb-20 md:px-25 md:pb-8 bg-base-200">
             <div class="flex-1">
               <h3 class="text-2xl font-semibold mb-2">Project Two</h3>
               <p class="mb-4">
                 Another key project. Focus on your responsibilities, architecture decisions,
                 and measurable outcomes.
               </p>
-              <div class="flex gap-3">
+              <div class="flex flex-wrap gap-3">
                 <span class="badge badge-outline">C#</span>
                 <span class="badge badge-outline">.NET</span>
                 <span class="badge badge-outline">Azure</span>
@@ -250,19 +261,19 @@
               </div>
             </div>
           </div>
-          <div class="absolute flex justify-between transform -translate-y-1/2 left-4 right-4 top-1/2">
+          <div class="absolute flex justify-between left-4 right-4 bottom-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2">
             <a href="#project-slide-1" class="btn btn-circle hover:bg-accent">❮</a>
             <a href="#project-slide-3" class="btn btn-circle hover:bg-accent">❯</a>
           </div>
         </div>
 
         <div id="project-slide-3" class="carousel-item relative w-full">
-          <div class="w-full flex flex-col md:flex-row items-center gap-8 p-8 px-25 bg-base-200">
+          <div class="w-full flex flex-col md:flex-row items-center gap-8 px-5 pt-8 pb-20 md:px-25 md:pb-8 bg-base-200">
             <div class="flex-1">
               <h3 class="text-2xl font-semibold mb-2">Project Three</h3>
               <p class="mb-4"> A third showcase project. Emphasize complexity, scale, or unique challenges you solved.
               </p>
-              <div class="flex gap-3">
+              <div class="flex flex-wrap gap-3">
                 <span class="badge badge-outline">Node.js</span>
                 <span class="badge badge-outline">Express</span>
                 <span class="badge badge-outline">PostgreSQL</span>
@@ -274,7 +285,7 @@
               </div>
             </div>
           </div>
-          <div class="absolute flex justify-between transform -translate-y-1/2 left-4 right-4 top-1/2">
+          <div class="absolute flex justify-between left-4 right-4 bottom-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2">
             <a href="#project-slide-2" class="btn btn-circle hover:bg-accent">❮</a>
             <a href="#project-slide-1" class="btn btn-circle hover:bg-accent">❯</a>
           </div>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#191e24"/>
+  <g fill="none" stroke="#5b6672" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="250" y="120" width="140" height="104" rx="10"/>
+    <circle cx="288" cy="154" r="11"/>
+    <path d="M256 214l40-36 24 20 28-30 36 36"/>
+  </g>
+  <text x="320" y="268" fill="#a3adb5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" text-anchor="middle">Image placeholder</text>
+</svg>

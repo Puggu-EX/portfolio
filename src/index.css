@@ -4,12 +4,29 @@
 }
 
 :root {
+    /* Layout: change these two, then run "npm run build" */
+    --content-max-width: 60rem;      /* widest the content of any section gets (see larger screens below) */
+    --about-image-max-width: 20rem;  /* widest the About Me image gets */
+
     min-height: 100%;
     background: #121212;
         /* radial-gradient(ellipse 50% 45% at 90% 30%, color-mix(in oklab, var(--color-blue-900) 40%, transparent), transparent 60%), */
         /* radial-gradient(ellipse 55% 45% at 10% 65%, color-mix(in oklab, var(--color-accent) 10%, transparent), transparent 65%), */
         /* radial-gradient(ellipse 50% 45% at 85% 100%, color-mix(in oklab, var(--color-blue-900) 45%, transparent), transparent 60%), */
         /* linear-gradient(180deg, var(--color-gray-900) 0%, var(--color-base-100) 20%, var(--color-base-100) 80%, var(--color-gray-900) 100%); */
+}
+
+/* Content width on larger screens. Smaller ones use the 60rem in :root. */
+@media (width >= 1536px) {
+    :root { --content-max-width: 64rem; }
+}
+
+@media (width >= 1920px) {
+    :root { --content-max-width: 72rem; }
+}
+
+@media (width >= 2560px) {
+    :root { --content-max-width: 88rem; }
 }
 
 .hero {
@@ -25,6 +42,10 @@
     @apply absolute right-0 top-1/2 -translate-y-1/2 font-mono font-extrabold leading-none select-none pointer-events-none;
     font-size: clamp(8rem, 22vw, 16rem);
     color: color-mix(in oklab, var(--color-base-content) 4%, transparent);
+}
+
+.hero-content {
+    @apply max-md:px-0 max-md:text-center;
 }
 
 .hero-eyebrow {
@@ -44,7 +65,7 @@
 }
 
 .hero-actions {
-    @apply flex flex-wrap gap-4 mt-2;
+    @apply flex flex-wrap gap-4 mt-2 max-md:justify-center;
 }
 
 .hero-nav {
@@ -64,13 +85,54 @@
     @apply text-3xl font-bold mb-5;
 }
 
-.section{
-    @apply w-full 
-          p-10 px-5
-          xl:p-15 xl:px-40
-          lg:p-15 lg:px-40
-          md:p-10 md:px-5
-          sm:p-10 sm:px-5; 
+.section {
+    /* Smallest space left and right of the content, on narrow screens */
+    --section-gutter: 1.25rem;
+    @apply w-full py-10 lg:py-15;
+    padding-inline: max(var(--section-gutter), calc((100% - var(--content-max-width)) / 2));
+}
+
+/* Wider here, to keep the content clear of the fixed top bar */
+@media (width >= 64rem) {
+    .section {
+        --section-gutter: 10rem;
+    }
+}
+
+.about-image {
+    @apply w-full aspect-video object-cover rounded-xl border border-base-content/10 max-md:mx-auto;
+    max-width: var(--about-image-max-width);
+}
+
+.about-facts > div {
+    @apply border-t border-base-content/15 py-5 first:border-t-0;
+}
+
+.about-facts dt {
+    @apply text-sm text-base-content/60 mb-1;
+}
+
+.about-facts dd {
+    @apply text-lg;
+}
+
+.about-facts a {
+    @apply text-accent no-underline hover:underline;
+}
+
+/* Phones: skill name on one line, its logos at full size on the next */
+@media (width < 48rem) {
+    #skills .collapse-title {
+        @apply flex-wrap gap-2 pe-4;
+    }
+
+    #skills .collapse-title > * {
+        @apply shrink-0 mx-0;
+    }
+
+    #skills .collapse-title > span {
+        @apply basis-full;
+    }
 }
 
 .skill-tile {
