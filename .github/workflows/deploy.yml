@@ -55,10 +55,12 @@ jobs:
       # Only these files are published. Source files (src/, scripts/, i18n/,
       # package.json, docs, .git) never reach the web root.
       # If you add a new top-level folder the site needs, add it here.
+      # cp ./src/*.js _site/
       - name: Collect public files
         run: |
           mkdir _site
-          cp ./src/*.html ./src/*.js ./src/*.css _site/
+          cp ./src/*.html _site/
+          cp ./src/*.css _site/
           cp -r ./src/img  _site/img
           echo "Publishing $(find _site -type f | wc -l) files:"
           find _site -maxdepth 1 | sort
