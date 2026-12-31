@@ -6,7 +6,6 @@
 :root {
     /* Layout: change these two, then run "npm run build" */
     --content-max-width: 60rem;      /* widest the content of any section gets (see larger screens below) */
-    --about-image-max-width: 20rem;  /* widest the About Me image gets */
 
     min-height: 100%;
     background: #121212;
@@ -101,7 +100,7 @@
 
 .about-image {
     @apply w-full aspect-video object-cover rounded-xl border border-base-content/10 max-md:mx-auto;
-    max-width: var(--about-image-max-width);
+    max-width: 20rem;
 }
 
 .about-facts > div {
