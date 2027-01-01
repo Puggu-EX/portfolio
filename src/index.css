@@ -80,8 +80,33 @@
     @apply text-accent border-accent/35 bg-accent/5;
 }
 
+/* Section titles styled as a terminal path: ~/about-me with a blinking cursor */
 .section-title {
-    @apply text-3xl font-bold mb-5;
+    @apply text-3xl font-bold font-mono mb-5;
+}
+
+/* The empty text after each "/" keeps screen readers from announcing these decorations */
+.section-title::before {
+    content: "~/" / "";
+    @apply text-base-content/50;
+}
+
+.section-title::after {
+    content: "" / "";
+    @apply inline-block bg-accent;
+    width: 0.5em;
+    height: 1em;
+    margin-left: 0.2em;
+    vertical-align: -0.12em;
+    animation: cursor-blink 1.2s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+    50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-title::after { animation: none; }
 }
 
 .section {
