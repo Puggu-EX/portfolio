@@ -82,14 +82,11 @@
     <!-- About Section -->
     <section class="section" id="about">
       <h2 class="section-title">about-me</h2>
-      <div class="mt-15 grid gap-10 md:grid-cols-2 lg:gap-16">
+      <div class="mt-15 grid gap-10 md:grid-cols-2 lg:gap-16 place-items-center">
         <div class="space-y-6">
-          <!-- Placeholder: replace src with a real image and describe it in alt -->
-          <img class="about-image"
-            src="./img/about-placeholder.svg" alt="" width="640" height="360" />
           <!-- Intro -->
           <p class="text-2xl lg:text-2xl font-medium leading-snug">
-            I build software and keep the networks and computers behind it secure and running.
+            I build software while keeping the networks and computers behind it secure and running.
           </p>
           <p class="text-lg text-base-content/70 leading-relaxed">
             My professional experience is mainly in web development and small office network management.
@@ -97,7 +94,7 @@
           </p>
           <!-- My use of AI -->
           <p class="text-2xl lg:text-2xl font-medium leading-snug">
-            I use AI to help me develop, but I don't let it develop for me.
+            I use AI to help me develop, but I don't let it develop me.
           </p>
           <p class="text-lg text-base-content/70 leading-relaxed">
             The adoption of AI-assisted development has spread rapidly and is now the mainstream.
@@ -108,6 +105,8 @@
         </div>
 
         <dl class="about-facts">
+          <!-- Placeholder: replace src with a real image and describe it in alt -->
+          <img class="about-image self-center m-auto mb-10" src="./img/about-placeholder.svg" alt="" width="640" height="360" />
           <div>
             <dt>Education</dt>
             <dd>B.S. Computer Science, Cal State Long Beach</dd>
@@ -132,84 +131,69 @@
     <!-- Skills Section -->
     <section id="skills" class="section">
       <h2 class="section-title">skills</h2>
-      <div class="flex flex-col space-y-2 mt-15">
-        <!-- Skill Accordion -->
-
-        <!-- Software Development Skill -->
-        <div class="collapse bg-base-100 border border-base-300">
-          <input type="checkbox" checked="true" name="my-accordion-1"/>
-          <div class="collapse-title font-semibold text-xl flex flex-row items-center">
-            <span>Software Development</span>
-            <div class="skill-icon mask-[url(./img/dot_net.svg)] bg-purple-600 size-8 mask-cover ml-4"></div>
-            <div class="skill-icon mask-[url(./img/qt.svg)] bg-green-600 size-8 mask-cover ml-4"></div>
+      <div class="skill-split">
+        <!-- Software side -->
+        <div class="space-y-10">
+          <h3 class="skill-group-title">I build software</h3>
+          <div>
+            <h4 class="text-xl font-semibold">Desktop</h4>
+            <p class="mt-2 text-lg text-base-content/70 leading-relaxed">
+              GUI applications in WinUI 3 on .NET, with PyQt as my go-to for prototyping.
+            </p>
+            <ul class="skill-tags">
+              <li>.NET</li>
+              <li>WinUI 3</li>
+              <li>PyQt</li>
+            </ul>
           </div>
-          <div class="collapse-content text-lg">I'm primarily familiar with the .NET framework, specifically to develop GUI applications in WinUI3. 
-            PyQt, a wrap for the QT framework, is my go-to technology for prototyping.
-             <br/><br/>
-            <span class="text-gray-500">
-              I <strong>can</strong> do UI...
-            </span>
-          </div>
-        </div>
-
-        <!-- Full-Stack Skill -->
-        <div class="collapse bg-base-100 border border-base-300">
-          <input type="checkbox" name="my-accordion-1" />
-          <div class="collapse-title font-semibold text-xl flex flex-row items-center space-x-3">
-            <span>Web Development</span>
-            <div class="skill-icon mask-[url(./img/react.svg)] bg-blue-300 size-7 mask-cover"></div>
-            <div class="skill-icon mask-[url(./img/spring.svg)] bg-green-600 size-7 mask-cover"></div>
-            <div class="skill-icon mask-[url(./img/html5.svg)] bg-orange-600 size-7 mask-cover "></div>
-            <div class="skill-icon mask-[url(./img/css3.svg)] bg-blue-500 size-7 mask-cover "></div>
-            <div class="skill-icon mask-[url(./img/javascript.svg)] bg-yellow-300 size-7 mask-cover "></div>
-            <div class="skill-icon mask-[url(./img/tailwind.svg)] bg-cyan-500 size-8 mask-cover "></div>
-            <div class="skill-icon mask-[url(./img/mysql.svg)] bg-orange-400 size-9 mask-cover "></div>
-          </div>
-          <div class="collapse-content text-lg">In the case of a web application, Spring Boot and React are my preferred technologies for full-stack web development.
-             My experience with these two are demonstrated in <a class="underline text-info" href="https://github.com/Puggu-Ex/StudentNest">this</a> collaborative project I led titled StudentNest.
-             When the project is anything less than a web application I prefer to work as close to vanilla as I can.
-             This portfolio site is an example of that, built using HTML & Tailwind CSS. 
-             <br/><br/>
-            <span class="text-gray-500">
-              RESTful API calls only please...
-            </span>
+          <div>
+            <h4 class="text-xl font-semibold">Web</h4>
+            <p class="mt-2 text-lg text-base-content/70 leading-relaxed">
+              Spring Boot and React for full-stack work, as in
+              <a class="text-accent hover:underline" href="https://github.com/Puggu-Ex/StudentNest">StudentNest</a>,
+              a collaborative project I led. For anything smaller, I stay as close to vanilla as I can.
+            </p>
+            <ul class="skill-tags">
+              <li>React</li>
+              <li>Spring Boot</li>
+              <li>JavaScript</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Tailwind CSS</li>
+              <li>MySQL</li>
+            </ul>
           </div>
         </div>
 
-        <!-- Technical Support Skill -->
-        <div class="collapse bg-base-100 border border-base-300">
-          <input type="checkbox" name="my-accordion-1" />
-          <div class="collapse-title font-semibold text-xl flex flex-row items-center">
-            <span>Technical Support</span>
-            <div class="skill-icon mask-[url(./img/windows.svg)] bg-cyan-500 size-5 mask-cover mask-center ml-4"></div>
+        <!-- IT side -->
+        <div class="space-y-10">
+          <h3 class="skill-group-title">I keep it running</h3>
+          <div>
+            <h4 class="text-xl font-semibold">Support</h4>
+            <p class="mt-2 text-lg text-base-content/70 leading-relaxed">
+              7+ years helping users, both remotely and onsite. Clear communication is my focus.
+            </p>
+            <ul class="skill-tags">
+              <li class="credential"><a href="https://www.comptia.org/certification/a" target="_blank" rel="noopener noreferrer">CompTIA A+</a></li>
+              <li>Windows</li>
+              <li>macOS</li>
+              <li>Hardware</li>
+              <li>Software</li>
+            </ul>
           </div>
-          <div class="collapse-content text-lg">
-             I have 7+ years providing technical support both remotely & onsite to users. Software, hardware, Windows, MacOS; it's all the same.
-             Clear communication is my focus. 
-             <br/><br/>
-             <span class="text-gray-500">
-              Please share your screen...
-            </span>
-          </div>
-        </div>
-
-        <!-- Technical Support Skill -->
-        <div class="collapse bg-base-100 border border-base-300">
-          <input type="checkbox" name="my-accordion-1" />
-          <div class="collapse-title font-semibold text-xl flex flex-row items-center">
-            <span>Network Administration</span>
-            <div class="skill-icon mask-[url(./img/linux.svg)] bg-orange-700 size-7 mask-cover ml-4"></div>
-            <div class="skill-icon mask-[url(./img/server.svg)] bg-gray-200 size-6 mask-cover mask-center ml-4"></div>
-            <div class="skill-icon mask-[url(./img/terminal.svg)] bg-green-900 size-5 mask-cover mask-center ml-4"></div>
-          </div>
-          <div class="collapse-content text-lg">
-            Running on-site, remote, and under-the-desk servers since 2018. 
-            <span class="text-xs">(If you count Minecraft servers)</span>
-            I make an effort to practice clean and secure DevOps, key authentication, reverse proxies, firewall configuration, setting up VLANs, etc. 
-            Very comfortable with SSH tunneling and working via a terminal.
-            My experience is in SOHO networks, typically with a few dozen end devices: PC's, printers, access points, NAS, security camera DVR, and a server.
-            <br/><br/>
-            <span class="text-gray-500">I'll show you my PK if u show me yours...</span>
+          <div>
+            <h4 class="text-xl font-semibold">Networks</h4>
+            <p class="mt-2 text-lg text-base-content/70 leading-relaxed">
+              Running servers since 2018 and managing small office networks with a few dozen devices, with a focus on clean, secure setups.
+            </p>
+            <ul class="skill-tags">
+              <li class="credential"><a href="https://www.credly.com/badges/20ec0e67-360f-456f-a561-75e2a1127714" target="_blank" rel="noopener noreferrer">MTA: Networking Fundamentals</a></li>
+              <li>Linux</li>
+              <li>SSH</li>
+              <li>VLANs</li>
+              <li>Firewalls</li>
+              <li>Reverse proxies</li>
+            </ul>
           </div>
         </div>
       </div>

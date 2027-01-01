@@ -144,19 +144,30 @@
     @apply text-accent no-underline hover:underline;
 }
 
-/* Phones: skill name on one line, its logos at full size on the next */
-@media (width < 48rem) {
-    #skills .collapse-title {
-        @apply flex-wrap gap-2 pe-4;
-    }
+/* Skills: software on the left, IT on the right. Stacked on smaller screens. */
+.skill-split {
+    @apply mt-15 grid gap-14 md:grid-cols-2 md:gap-0;
+}
 
-    #skills .collapse-title > * {
-        @apply shrink-0 mx-0;
-    }
+/* Dividing line between the two columns */
+.skill-split > div {
+    @apply md:first:pe-8 lg:first:pe-12 md:last:ps-8 lg:last:ps-12 md:last:border-l md:last:border-base-content/15;
+}
 
-    #skills .collapse-title > span {
-        @apply basis-full;
-    }
+.skill-group-title {
+    @apply text-2xl font-bold text-accent;
+}
+
+.skill-tags {
+    @apply mt-4 flex flex-wrap gap-2;
+}
+
+.skill-tags li {
+    @apply rounded bg-base-200 px-3 py-1 text-sm text-base-content/85;
+}
+
+.skill-tags .credential {
+    @apply rounded bg-accent px-3 py-1 text-sm text-accent-content/85;
 }
 
 .skill-tile {
@@ -270,6 +281,10 @@
     background: radial-gradient(circle, var(--color-accent) 1.3px, transparent 1.8px) 0 0 / var(--dot-gap) var(--dot-gap);
     opacity: var(--sweep-brightness);
     animation: dot-sweep var(--sweep-duration) linear infinite reverse;
+}
+
+footer{
+    margin-bottom: 0;
 }
 
 @keyframes dot-sweep {
