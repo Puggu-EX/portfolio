@@ -158,15 +158,44 @@
     @apply text-2xl font-bold text-accent;
 }
 
-.skill-tags {
+.tag-list {
     @apply mt-4 flex flex-wrap gap-2;
 }
 
-.skill-tags li {
+.tag-list li {
     @apply rounded bg-base-200 px-3 py-1 text-sm text-base-content/85;
 }
 
-.skill-tags .credential {
+/* Projects: one large card, with its screenshot running off the right and bottom edges */
+.project-main {
+    @apply mt-15 grid overflow-hidden rounded-xl bg-base-200 md:grid-cols-[1fr_1.25fr];
+}
+
+.project-main .tag-list li {
+    @apply bg-base-content/8;
+}
+
+.project-shot {
+    @apply relative overflow-hidden max-md:aspect-video md:min-h-80;
+}
+
+/* Wider than its space on purpose: raise or lower the 125% to crop more or less */
+.project-shot img {
+    @apply absolute left-6 top-2 md:left-4 md:top-10 max-w-none rounded-tl-lg object-cover object-left-top;
+    width: 125%;
+    min-height: 100%;
+}
+
+/* Smaller projects, marked with an accent line on top */
+.project-small {
+    @apply border-t-2 border-accent pt-5;
+}
+
+.project-link {
+    @apply mt-5 inline-block font-medium text-accent hover:underline;
+}
+
+.tag-list .credential {
     @apply rounded bg-accent px-3 py-1 text-sm text-accent-content/85;
 }
 

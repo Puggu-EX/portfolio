@@ -140,7 +140,7 @@
             <p class="mt-2 text-lg text-base-content/70 leading-relaxed">
               GUI applications in WinUI 3 on .NET, with PyQt as my go-to for prototyping.
             </p>
-            <ul class="skill-tags">
+            <ul class="tag-list">
               <li>.NET</li>
               <li>WinUI 3</li>
               <li>PyQt</li>
@@ -153,7 +153,7 @@
               <a class="text-accent hover:underline" href="https://github.com/Puggu-Ex/StudentNest">StudentNest</a>,
               a collaborative project I led. For anything smaller, I stay as close to vanilla as I can.
             </p>
-            <ul class="skill-tags">
+            <ul class="tag-list">
               <li>React</li>
               <li>Spring Boot</li>
               <li>JavaScript</li>
@@ -173,7 +173,7 @@
             <p class="mt-2 text-lg text-base-content/70 leading-relaxed">
               7+ years helping users, both remotely and onsite. Clear communication is my focus.
             </p>
-            <ul class="skill-tags">
+            <ul class="tag-list">
               <li class="credential"><a href="https://www.comptia.org/certification/a" target="_blank" rel="noopener noreferrer">CompTIA A+</a></li>
               <li>Windows</li>
               <li>macOS</li>
@@ -186,7 +186,7 @@
             <p class="mt-2 text-lg text-base-content/70 leading-relaxed">
               Running servers since 2018 and managing small office networks with a few dozen devices, with a focus on clean, secure setups.
             </p>
-            <ul class="skill-tags">
+            <ul class="tag-list">
               <li class="credential"><a href="https://www.credly.com/badges/20ec0e67-360f-456f-a561-75e2a1127714" target="_blank" rel="noopener noreferrer">MTA: Networking Fundamentals</a></li>
               <li>Linux</li>
               <li>SSH</li>
@@ -203,153 +203,57 @@
     <section class="section p-15" id="projects">
       <h2 class="section-title">projects</h2>
 
-      <!-- Project carousel -->
-      <div class="carousel w-full mx-auto mt-8 rounded-box">
-        <div id="project-slide-1" class="carousel-item relative w-full">
-          <div class="w-full flex flex-col md:flex-row items-center gap-8 px-5 pt-8 pb-20 md:px-25 md:pb-8 bg-base-200">
-            <div class="flex-1">
-              <h3 class="text-2xl font-semibold mb-2">Student Nest</h3>
-              <p class="mb-4">
-                A mock replacement for Cal State Long Beach's "MyCSULB Student Center",
-                built with Spring Boot, React, and MySQL.
-              </p>
-              <div class="flex flex-wrap gap-3">
-                <div class="badge badge-outline">Spring&nbsp;Boot</div>
-                <div class="badge badge-outline">React</div>
-                <div class="badge badge-outline">MySQL</div>
-                <div class="badge badge-outline">Collaboration</div>
-              </div>
-            </div>
-            
-            <!-- <div class=" md:block lg:block"> -->
-              <div class="flex-1 flex justify-center">
-                <div class="w-full max-w-md aspect-video bg-base-300 rounded-xl flex items-center justify-center">
-                  <!-- <span class="opacity-70">Screenshot / mockup</span> -->
-                   <img class="opacity-80 rounded-md" src="./img/studentnest.png" alt="">
-                </div>
-              </div>
-            <!-- </div> -->
-
-          </div>
-          <div class="absolute flex justify-between left-4 right-4 bottom-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2">
-            <a href="#project-slide-3" class="btn btn-circle hover:bg-accent">❮</a>
-            <a href="#project-slide-2" class="btn btn-circle hover:bg-accent">❯</a>
-          </div>
+      <!-- Main project -->
+      <div class="project-main">
+        <div class="p-6 md:p-8 lg:p-10">
+          <h3 class="text-3xl font-bold">StudentNest</h3>
+          <p class="mt-3 text-lg text-base-content/70 leading-relaxed">
+            A mock replacement for Cal State Long Beach's "MyCSULB Student Center".
+            A collaborative project I led.
+          </p>
+          <ul class="tag-list">
+            <li>Spring Boot</li>
+            <li>React</li>
+            <li>MySQL</li>
+          </ul>
+          <a class="project-link" href="https://github.com/Puggu-EX/StudentNest">View on GitHub</a>
         </div>
-
-        <div id="project-slide-2" class="carousel-item relative w-full">
-          <div class="w-full flex flex-col md:flex-row items-center gap-8 px-5 pt-8 pb-20 md:px-25 md:pb-8 bg-base-200">
-            <div class="flex-1">
-              <h3 class="text-2xl font-semibold mb-2">Project Two</h3>
-              <p class="mb-4">
-                Another key project. Focus on your responsibilities, architecture decisions,
-                and measurable outcomes.
-              </p>
-              <div class="flex flex-wrap gap-3">
-                <span class="badge badge-outline">C#</span>
-                <span class="badge badge-outline">.NET</span>
-                <span class="badge badge-outline">Azure</span>
-              </div>
-            </div>
-            <div class="flex-1 flex justify-center">
-              <div class="w-full max-w-md aspect-video bg-base-300 rounded-xl flex items-center justify-center">
-                <span class="opacity-70">Screenshot / mockup</span>
-              </div>
-            </div>
-          </div>
-          <div class="absolute flex justify-between left-4 right-4 bottom-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2">
-            <a href="#project-slide-1" class="btn btn-circle hover:bg-accent">❮</a>
-            <a href="#project-slide-3" class="btn btn-circle hover:bg-accent">❯</a>
-          </div>
-        </div>
-
-        <div id="project-slide-3" class="carousel-item relative w-full">
-          <div class="w-full flex flex-col md:flex-row items-center gap-8 px-5 pt-8 pb-20 md:px-25 md:pb-8 bg-base-200">
-            <div class="flex-1">
-              <h3 class="text-2xl font-semibold mb-2">Project Three</h3>
-              <p class="mb-4"> A third showcase project. Emphasize complexity, scale, or unique challenges you solved.
-              </p>
-              <div class="flex flex-wrap gap-3">
-                <span class="badge badge-outline">Node.js</span>
-                <span class="badge badge-outline">Express</span>
-                <span class="badge badge-outline">PostgreSQL</span>
-              </div>
-            </div>
-            <div class="flex-1 flex justify-center">
-              <div class="w-full max-w-md aspect-video bg-base-300 rounded-xl flex items-center justify-center">
-                <span class="opacity-70">Screenshot / mockup</span>
-              </div>
-            </div>
-          </div>
-          <div class="absolute flex justify-between left-4 right-4 bottom-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2">
-            <a href="#project-slide-2" class="btn btn-circle hover:bg-accent">❮</a>
-            <a href="#project-slide-1" class="btn btn-circle hover:bg-accent">❯</a>
-          </div>
+        <div class="project-shot">
+          <img src="./img/studentnest-cropped.png" alt="StudentNest course search page with a list of courses">
         </div>
       </div>
 
-      <!-- Project tiles under carousel -->
-      <div class="mt-10 
-        lg:grid lg:grid-cols-3 lg:grid-rows-2 lg:gap-6
-        flex-col space-y-3 justify-center">
-
-        <div class="card bg-base-200 shadow-xl">
-          <div class="card-body">
-            <h3 class="card-title text-xl">ISTS Backend</h3>
-            <p>Backend code for ISTS; my ticketing system. Built with Spring Boot.</p>
-            <div class="card-actions justify-between items-center mt-3">
-              <div class="flex gap-2 md:flex-col sm:flex-col">
-                <div class="badge badge-outline">Spring&nbsp;Boot</div>
-                <div class="badge badge-outline">Java</div>
-                <div class="badge badge-outline">Jakarta</div>
-                <div class="badge badge-outline">Maven</div>
-              </div>
-              <a href="https://github.com/Puggu-EX/ISTS-Backend" class="hover:bg-accent rounded-3xl">
-                <div class="w-9 h-9 mask-[url(./img/github.svg)] mask-center bg-base-content"></div>
-              </a>
-            </div>
-          </div>
+      <!-- Smaller projects -->
+      <div class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+        <div class="project-small">
+          <h3 class="text-xl font-semibold">ISTS Backend</h3>
+          <p class="mt-2 text-base-content/70 leading-relaxed">Backend for ISTS, my ticketing system.</p>
+          <ul class="tag-list">
+            <li>Java</li>
+            <li>Spring Boot</li>
+            <li>Jakarta</li>
+            <li>Maven</li>
+          </ul>
+          <a class="project-link" href="https://github.com/Puggu-EX/ISTS-Backend">View on GitHub</a>
         </div>
-
-        <div class="card bg-base-200 shadow-xl">
-          <div class="card-body">
-            <h3 class="card-title text-xl">ISTS Client WinUI</h3>
-            <p>Modern, responsive interfaces with a focus on accessibility and clean design.</p>
-            <div class="card-actions justify-between items-center mt-3">
-              <div class="flex gap-2 md:flex-col sm:flex-col">
-                <div class="badge badge-outline">TypeScript</div>
-                <div class="badge badge-outline">React</div>
-                <div class="badge badge-outline">Tailwind</div>
-              </div>
-              <a href="https://github.com/Puggu-EX" aria-label="View project on GitHub"
-                class="hover:bg-accent rounded-3xl">
-                <div class="w-9 h-9 mask-[url(./img/github.svg)] mask-center bg-base-content"></div>
-              </a>
-            </div>
-          </div>
+        <div class="project-small">
+          <h3 class="text-xl font-semibold">ISTS Client WinUI</h3>
+          <p class="mt-2 text-base-content/70 leading-relaxed">Desktop client for ISTS, my ticketing system.</p>
+          <ul class="tag-list">
+            <li>WinUI 3</li>
+            <li>.NET</li>
+          </ul>
         </div>
-
-        <div class="card bg-base-200 shadow-xl">
-          <div class="card-body">
-            <h3 class="card-title text-xl">Dominguez Marble</h3>
-            <p>Simple landing page for a small business. Built with plain HTML, CSS, and JavaScript.</p>
-            <div class="card-actions justify-between items-center mt-3">
-              <div class="flex gap-2 md:flex-col sm:flex-col">
-                <div class="badge badge-outline">HTML</div>
-                <div class="badge badge-outline">CSS</div>
-                <div class="badge badge-outline">JavaScript</div>
-              </div>
-              <a href="https://dominguezmarble.work" aria-label="View project on GitHub"
-                class="hover:bg-accent rounded-3xl">
-                <div class="w-8 h-8 mask-[url(./img/visit.svg)] mask-center mask-cover bg-base-content"></div>
-              </a>
-            </div>
-          </div>
+        <div class="project-small">
+          <h3 class="text-xl font-semibold">Dominguez Marble</h3>
+          <p class="mt-2 text-base-content/70 leading-relaxed">Simple landing page for a small business.</p>
+          <ul class="tag-list">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+          <a class="project-link" href="https://dominguezmarble.work">Visit site</a>
         </div>
-
-        <a href="https://github.com/Puggu-EX" class="btn btn-soft btn-lg lg:col-start-2">View More</a>
-
-      </div>
     </section>
 
     <!-- Contact section -->
