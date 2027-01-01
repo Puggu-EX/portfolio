@@ -213,3 +213,46 @@
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
+
+/* Dot grid with a band of light passing over it, behind the hero and Contact content */
+.dot-grid {
+    --dot-gap: 3rem;          /* space between dots */
+    --dot-brightness: 14%;    /* resting dots */
+    --sweep-brightness: 0.8;  /* dots under the light: 0 to 1 */
+    --sweep-duration: 9s;     /* time for one pass: higher is slower */
+    @apply absolute inset-0 -z-10 overflow-hidden pointer-events-none;
+    background: radial-gradient(circle, color-mix(in oklab, white var(--dot-brightness), transparent) 1px, transparent 1.5px) 0 0 / var(--dot-gap) var(--dot-gap);
+    /* Fades the grid out at the top and bottom of the section */
+    mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+}
+
+/* Keeps the grid inside its own section and behind its content */
+.section:has(> .dot-grid) {
+    @apply relative isolate;
+}
+
+/* The band of light: a fixed mask that slides across the section */
+.dot-grid i {
+    @apply absolute inset-0;
+    mask-image: linear-gradient(100deg, transparent 40%, #000 50%, transparent 60%);
+    animation: dot-sweep var(--sweep-duration) linear infinite;
+}
+
+/* The bright dots slide the opposite way, so they stay lined up with the grid */
+.dot-grid i::before {
+    content: "";
+    @apply absolute inset-0;
+    background: radial-gradient(circle, var(--color-accent) 1.3px, transparent 1.8px) 0 0 / var(--dot-gap) var(--dot-gap);
+    opacity: var(--sweep-brightness);
+    animation: dot-sweep var(--sweep-duration) linear infinite reverse;
+}
+
+@keyframes dot-sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+/* Keeps the still grid, without the moving light */
+@media (prefers-reduced-motion: reduce) {
+    .dot-grid i { display: none; }
+}
